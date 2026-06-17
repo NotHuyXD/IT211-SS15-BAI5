@@ -1,0 +1,5 @@
+Để giao tiếp hoàn toàn bằng JSON mà không bị phụ thuộc vào giao diện Web truyền thống, Spring Boot cung cấp bộ 3 công cụ vô cùng mạnh mẽ:
+
+@RestController: Bản chất đây là sự kết hợp của @Controller và @ResponseBody. Khi đặt annotation này lên đầu class, bạn đang thông báo với Spring rằng: "Class này sẽ không trả về các trang HTML (như Thymeleaf hay JSP). Mọi dữ liệu Java (Object, List) được return từ các hàm bên trong sẽ tự động được thư viện Jackson dịch sang định dạng JSON".
+
+@RequestBody: Đóng vai trò là "người phiên dịch" ở chiều gửi lên. Khi Client (Mobile app) gửi một cục dữ liệu JSON trong phần Body của Request HTTP, annotation này sẽ tự động ánh xạ (map) các trường trong JSON đó vào các thuộc tính của một Java Object (DTO) tương ứng. Điều này giúp lập trình viên lấy được dữ liệu dưới dạng các biến Java quen thuộc mà không cần tự tay bóc tách chuỗi JSON.
